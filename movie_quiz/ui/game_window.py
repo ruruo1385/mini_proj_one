@@ -43,8 +43,6 @@ class MoviePosterQuizWindow(QWidget):
         super().__init__()
 
         self.difficulty = difficulty
-        self.grid_rows = difficulty.rows
-        self.grid_cols = difficulty.cols
 
         self.movies = load_all_movies(CSV_PATH)
         self.poster_service = PosterService(CACHE_DIR)
@@ -224,7 +222,7 @@ class MoviePosterQuizWindow(QWidget):
 
         self.data_label = QLabel(
             f"난이도: {self.difficulty.name} "
-            f"({self.grid_rows}×{self.grid_cols}, "
+            f"({self.difficulty.rows}×{self.difficulty.cols}, "
             f"{self.difficulty.total_tiles}조각) · "
             f"문제은행 {len(self.movies):,}개 · "
             f"문항당 {QUESTION_TIME_LIMIT}초"
@@ -288,8 +286,8 @@ class MoviePosterQuizWindow(QWidget):
         self.revealed_tiles.clear()
 
         initial_tiles = choose_hidden_tiles(
-            rows=self.grid_rows,
-            cols=self.grid_cols,
+            rows=self.difficulty.rows,
+            cols=self.difficulty.cols,
             revealed_tiles=self.revealed_tiles,
             count=1,
             avoid_title=True,
@@ -375,12 +373,12 @@ class MoviePosterQuizWindow(QWidget):
         painter = QPainter(canvas)
         painter.setRenderHint(QPainter.Antialiasing)
 
-        tile_width = POSTER_WIDTH / self.grid_cols
-        tile_height = POSTER_HEIGHT / self.grid_rows
+        tile_width = POSTER_WIDTH / self.difficulty.cols
+        tile_height = POSTER_HEIGHT / self.difficulty.rows
 
-        for row in range(self.grid_rows):
-            for col in range(self.grid_cols):
-                tile_index = row * self.grid_cols + col
+        for row in range(self.difficulty.rows):
+            for col in range(self.difficulty.cols):
+                tile_index = row * self.difficulty.cols + col
                 x1 = round(col * tile_width)
                 y1 = round(row * tile_height)
                 x2 = round((col + 1) * tile_width)
@@ -410,8 +408,8 @@ class MoviePosterQuizWindow(QWidget):
         avoid_title: bool = False,
     ) -> bool:
         chosen_tiles = choose_hidden_tiles(
-            rows=self.grid_rows,
-            cols=self.grid_cols,
+            rows=self.difficulty.rows,
+            cols=self.difficulty.cols,
             revealed_tiles=self.revealed_tiles,
             count=count,
             avoid_title=avoid_title,
