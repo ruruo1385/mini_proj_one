@@ -36,7 +36,7 @@ from movie_quiz.features.poster_tiles import choose_hidden_tiles
 from movie_quiz.features.question_timer import QuestionTimer
 from movie_quiz.services.poster_service import PosterService
 from movie_quiz.ui.result_dialog import ResultDialog
-
+from movie_quiz.ui.difficulty_dialog import DifficultyDialog
 
 class MoviePosterQuizWindow(QWidget):
     def __init__(self, difficulty: DifficultyConfig):
@@ -632,9 +632,19 @@ class MoviePosterQuizWindow(QWidget):
         result = result_dialog.exec()
         if result == QDialog.Accepted:
             self.restart_game()
+        elif result == ResultDialog.RETURN_TO_DIFF:
+            self.show_difficulty_page()
         else:
             QApplication.quit()
 
     def closeEvent(self, event) -> None:
         self.question_timer.stop()
         super().closeEvent(event)
+
+    def show_difficulty_page(self):
+        dialog = DifficultyDialog()
+        if dialog.exec() == QDialog.accepted:
+            self.difficulty = dialog.selected_difficulty
+            self.restart_game()
+        else:
+            QApplication.quit()

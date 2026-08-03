@@ -13,7 +13,6 @@ class DifficultyDialog(QDialog):
     def __init__(self):
         super().__init__()
         self.selected_difficulty: DifficultyConfig | None = None
-
         self.setWindowTitle("난이도 선택")
         self.setFixedSize(760, 430)
         self.setStyleSheet("""

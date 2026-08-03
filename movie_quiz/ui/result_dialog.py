@@ -5,6 +5,7 @@ from PySide6.QtWidgets import QDialog, QHBoxLayout, QLabel, QPushButton, QVBoxLa
 
 
 class ResultDialog(QDialog):
+    RETURN_TO_DIFF =2
     def __init__(
         self,
         difficulty_name: str,
@@ -80,11 +81,18 @@ class ResultDialog(QDialog):
         exit_button.setObjectName("exitButton")
         exit_button.clicked.connect(self.reject)
 
+        return_button = QPushButton("시작화면으로 돌아가기")
+        return_button.setObjectName("returnButton")
+        return_button.clicked.connect(self.return_to_start)
+
         button_row.addWidget(restart_button)
         button_row.addWidget(exit_button)
-
+        button_row.addWidget(return_button)
+        
         layout.addWidget(title_label)
         layout.addWidget(score_label)
         layout.addWidget(stats_label)
         layout.addLayout(button_row)
         self.setLayout(layout)
+    def return_to_start(self):
+        self.done(self.RETURN_TO_DIFF)
