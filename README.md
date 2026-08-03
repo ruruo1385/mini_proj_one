@@ -1,6 +1,6 @@
-# MoviePosterQuiz Feature Final
+# MoviePosterQuiz
 
-영화 포스터의 일부 조각만 보고 6개의 영화 제목 중 정답을 선택하는 PySide6 GUI 게임입니다.
+영화 포스터의 일부 조각만 보고 6개의 영화 제목 중 정답을 선택하는 PySide6 게임입니다.
 
 이번 최종본에 반영된 핵심 기능:
 
