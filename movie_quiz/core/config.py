@@ -2,7 +2,7 @@ from __future__ import annotations
 
 APP_NAME = "MoviePosterChoiceQuiz"
 
-QUESTIONS_PER_GAME = 10
+QUESTIONS_PER_GAME = 1
 CHOICE_COUNT = 6
 MAX_WRONG_ATTEMPTS = 3
 

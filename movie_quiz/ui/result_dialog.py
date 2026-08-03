@@ -20,7 +20,7 @@ class ResultDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle("최종 결과")
         self.setModal(True)
-        self.setFixedSize(500, 430)
+        self.setFixedSize(600, 500)
         self.setStyleSheet("""
             QDialog {
                 background-color: #181a20;
@@ -41,12 +41,12 @@ class ResultDialog(QDialog):
                 font-size: 15px;
                 font-weight: 700;
             }
-            QPushButton#restartButton { background-color: #c89524; color: #141414; }
-            QPushButton#exitButton {
-                background-color: #343844;
-                color: #ffffff;
-                border: 1px solid #666c7a;
+            QPushButton:hover{
+                background-color: green;
             }
+           
+            
+            
         """)
 
         layout = QVBoxLayout()
@@ -88,7 +88,7 @@ class ResultDialog(QDialog):
         button_row.addWidget(restart_button)
         button_row.addWidget(exit_button)
         button_row.addWidget(return_button)
-        
+
         layout.addWidget(title_label)
         layout.addWidget(score_label)
         layout.addWidget(stats_label)
