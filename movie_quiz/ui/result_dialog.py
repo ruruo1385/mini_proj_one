@@ -44,9 +44,6 @@ class ResultDialog(QDialog):
             QPushButton:hover{
                 background-color: green;
             }
-           
-            
-            
         """)
 
         layout = QVBoxLayout()
