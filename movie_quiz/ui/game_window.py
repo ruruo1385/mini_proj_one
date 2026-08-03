@@ -643,7 +643,7 @@ class MoviePosterQuizWindow(QWidget):
 
     def show_difficulty_page(self):
         dialog = DifficultyDialog()
-        if dialog.exec() == QDialog.accepted:
+        if dialog.exec() == QDialog.Accepted:
             self.difficulty = dialog.selected_difficulty
             self.restart_game()
         else:
