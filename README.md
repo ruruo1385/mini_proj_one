@@ -149,7 +149,7 @@ C:\ProgramData\anaconda3\envs\myenv\python.exe
 권장 경로:
 
 ```text
-C:\Users\kccistc\Desktop\workspace\MoviePosterQuiz_FEATURE_FINAL
+Desktop\workspace\MoviePosterQuiz_FEATURE_FINAL
 ```
 
 압축 해제 후 다음 항목이 바로 보여야 합니다.
@@ -174,7 +174,7 @@ README.md
 4. 다음 폴더 선택
 
 ```text
-C:\Users\kccistc\Desktop\workspace\MoviePosterQuiz_FEATURE_FINAL
+Desktop\workspace\MoviePosterQuiz_FEATURE_FINAL
 ```
 
 `app.py`만 단독으로 열지 말고 프로젝트 폴더 전체를 여세요.
@@ -226,13 +226,13 @@ pwd
 정상 예:
 
 ```text
-C:\Users\kccistc\Desktop\workspace\MoviePosterQuiz_FEATURE_FINAL
+Desktop\workspace\MoviePosterQuiz_FEATURE_FINAL
 ```
 
 다른 위치라면:
 
 ```powershell
-cd C:\Users\kccistc\Desktop\workspace\MoviePosterQuiz_FEATURE_FINAL
+cd Desktop\workspace\MoviePosterQuiz_FEATURE_FINAL
 ```
 
 ---
